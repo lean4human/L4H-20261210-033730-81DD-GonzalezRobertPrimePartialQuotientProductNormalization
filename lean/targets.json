@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-033730-81DD-GonzalezRobertPrimePartialQuotientProductNormalization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a deterministic function $\\sigma\\colon\\mathbb{N}\\to\\mathbb{R}_{>0}$ and positive finite real numbers $d,\\kappa$ such that, as $n\\to\\infty$, the sequence $S'_{n,2}/\\sigma(n)$ converges in measure to $d$, and $(S'_{n,2}(x)-M'_{n,2}(x))/\\sigma(n)$ converges to $\\kappa$ for Lebesgue-almost every $x$?",
+          "title": "Normalizing adjacent prime partial-quotient products (González Robert et al., Problem 1)",
+          "value": "The question tests whether a common scale can give both a weak law for adjacent prime partial-quotient products and an almost-everywhere law after trimming one partial quotient."
+        },
+        "zh": {
+          "statement": "是否存在确定性函数 $\\sigma\\colon\\mathbb{N}\\to\\mathbb{R}_{>0}$ 以及两个有限正实数 $d,\\kappa$，使得当 $n\\to\\infty$ 时，$S'_{n,2}/\\sigma(n)$ 依测度收敛到 $d$，且对勒贝格几乎处处的 $x$，$(S'_{n,2}(x)-M'_{n,2}(x))/\\sigma(n)$ 收敛到 $\\kappa$？",
+          "title": "相邻素数部分商乘积和的共同归一化（González Robert 等，问题 1）",
+          "value": "本题考察同一尺度能否同时给出相邻素数部分商乘积和的弱大数定律，以及减去一个最大部分商后的几乎处处收敛。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gerardo González Robert",
+          "Mumtaz Hussain",
+          "Benjamin Ward",
+          "Lauren White"
+        ],
+        "locator": "arXiv:2507.17167v1, §7.1, p. 21, Problem 1 and the definitions of S′ and M′ immediately above Theorem 7.4. The prime selection is defined in §1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "The four paper authors pose Problem 1 in arXiv:2507.17167v1. The TrureTuring project refutes the existence statement as printed in PrimeDigitProducts.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "826a4a244ed610247229bdad13090847aff33ca7",
+        "sha256": "2d4ac5ee8a272fcf9c66f7d78572d4f85719aa2caf2e9729b6ea721959a18103"
+      },
+      "state": "preparing",
+      "target_digest": "2dd8c961134721dee506be5428bb9b0d12f37a4389de3cb6086b3288b55aa0d7"
+    }
+  }
 }
