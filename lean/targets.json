@@ -24,6 +24,30 @@
           "value": "本题考察同一尺度能否同时给出相邻素数部分商乘积和的弱大数定律，以及减去一个最大部分商后的几乎处处收敛。"
         }
       },
+      "review": {
+        "boundary_cases": "Countable rational inputs have measure zero. A positive scale value at index zero extends the paper sequence without changing either limit.",
+        "correspondence": {
+          "conclusion": "The first limit is convergence in measure of untrimmed sums. The second is almost-everywhere convergence after subtracting the single-digit maximum.",
+          "correspondence": "Lean index j corresponds to paper index j plus one. Restricting volume to the open interval keeps the same measure after deleting the null rational set.",
+          "definitions": "Gauss iteration gives the regular digits. Prime selection feeds the adjacent-product sum and the maximum of the selected single digits.",
+          "hypotheses": "Natural indices tend to infinity. A shared deterministic scale and the two constant limits are strictly positive. Both limits use Lebesgue measure.",
+          "reviewer": "site-review-yfzQoyoFimSP8cthLAGCW7ur0JQs08OeMv7NMYSNKRQ",
+          "scope": "The target covers the complete Problem 1 as printed, at block length two. The paper lists Problems 2 through 6 separately.",
+          "source_statement": "Problem 1 in Section 7.1, page 21 of arXiv:2507.17167v1 asks for a positive normalization satisfying both printed limits."
+        },
+        "dependencies": "Section 1 supplies prime selection, Section 2.2 supplies the Gauss map and Section 7.1 supplies the statistics and limits. The target imports Mathlib.",
+        "domains": "The paper uses the irrational points of the open unit interval with Lebesgue measure. Lean uses real inputs under the restriction of volume to that interval.",
+        "evidence": {
+          "audit_sha256": "042e8f0adc4a61545d5fe2c33d100737314e2e8b3776d131bf8860fcd8eca467",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8908c084bb63faa66cef7bff931d55b37ac5551c342991d01f07a9de65ae4036"
+        },
+        "nonvacuity": "The restricted measure has mass one. Each limit imposes a condition on the same chosen scale in this measure space, and the two constants may differ.",
+        "preparer": "site-publication-826a4a244ed610247229bdad13090847aff33ca7",
+        "reviewer": "site-review-yfzQoyoFimSP8cthLAGCW7ur0JQs08OeMv7NMYSNKRQ",
+        "source_sha256": "2d4ac5ee8a272fcf9c66f7d78572d4f85719aa2caf2e9729b6ea721959a18103",
+        "target_digest": "2dd8c961134721dee506be5428bb9b0d12f37a4389de3cb6086b3288b55aa0d7"
+      },
       "source": {
         "authors": [
           "Gerardo González Robert",
@@ -37,7 +61,7 @@
         "revision": "826a4a244ed610247229bdad13090847aff33ca7",
         "sha256": "2d4ac5ee8a272fcf9c66f7d78572d4f85719aa2caf2e9729b6ea721959a18103"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2dd8c961134721dee506be5428bb9b0d12f37a4389de3cb6086b3288b55aa0d7"
     }
   }

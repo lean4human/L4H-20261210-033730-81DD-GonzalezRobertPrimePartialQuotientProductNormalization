@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The interval excludes both endpoints and the rational extension of the digits lies on a null set.",
+      "clause": "irrational-lebesgue-domain",
+      "conclusion": "Exceptional sets for both limits can differ at rational points only, so their Lebesgue measures agree.",
+      "definitions": "Real volume restricted to the open unit interval agrees with the source measure after removal of the countable rational set.",
+      "dependencies": "Both limit clauses reference unitLebesgue, defined from Mathlib real volume and the open interval.",
+      "hypotheses": "The infinite continued-fraction expansion is taken on the irrational points of the open unit interval.",
+      "nonvacuity": "The restricted measure of the whole space is one, so the almost-everywhere assertion has a positive-measure domain.",
+      "quantifiers": "Both convergence clauses use the same measure on the real inputs.",
+      "scope_and_credit": "Section 7.1 supplies the irrational domain and Lebesgue convention for the authors’ two-limit question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Gauss map sends zero to zero in both presentations, and irrational inputs never reach zero during iteration.",
+      "clause": "regular-continued-fraction-digit",
+      "conclusion": "Iteration zero gives the first digit and iteration j gives the paper digit at index j plus one.",
+      "definitions": "The fractional part of the reciprocal is the Gauss map and the natural floor of the next reciprocal gives the digit.",
+      "dependencies": "The target uses Mathlib integer fractional part, function iteration and natural floor.",
+      "hypotheses": "Starting from an irrational point strictly between zero and one, Gauss iterates remain irrational and in the same interval.",
+      "nonvacuity": "The irrational inputs retain full Lebesgue measure and all their iterates have positive reciprocals.",
+      "quantifiers": "For every irrational input in the interval and every natural j, Lean computes the paper digit at index j plus one.",
+      "scope_and_credit": "Section 2.2, page 5 gives the Gauss map and the rule for the regular continued-fraction digits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The digit one is sent to zero and the smallest prime, two, is retained.",
+      "clause": "prime-selection",
+      "conclusion": "A prime digit retains its value and every other digit yields the selected value zero.",
+      "definitions": "Nat.Prime on the natural digit implements membership in the paper’s set of prime numbers.",
+      "dependencies": "Mathlib natural primality determines the selectedDigit values used in the sum and maximum.",
+      "hypotheses": "The input to the test is the natural floor obtained from the ordinary continued-fraction digit.",
+      "nonvacuity": "Digits one and two occur on positive-measure continued-fraction cylinders, so each branch has genuine inputs.",
+      "quantifiers": "The prime test is applied for each digit index and input before forming either statistic.",
+      "scope_and_credit": "Section 1, page 3 defines the primed digit immediately before introducing the prime-product sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one there is exactly one product. The empty Lean sum at zero has no effect at infinity.",
+      "clause": "adjacent-product-sum",
+      "conclusion": "The first product uses paper digits one and two. The last product uses paper digits n and n plus one.",
+      "definitions": "An adjacent product multiplies selected digits at indices j and j plus one and the sum takes its real cast.",
+      "dependencies": "The calculation uses adjacentProduct and Mathlib finite summation over Finset.range.",
+      "hypotheses": "The block length in Problem 1 is two and each factor is prime-selected at its own digit index.",
+      "nonvacuity": "An initial pair of prime digits gives a positive summand on a continued-fraction cylinder of positive measure.",
+      "quantifiers": "For each n, the Lean range starts at zero and ends at n minus one, giving exactly n starting positions.",
+      "scope_and_credit": "The authors define the general block-length sum above Theorem 7.4. Problem 1 uses block length two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the maximum is the first selected digit. Tied digits give the same maximum value.",
+      "clause": "single-digit-maximum",
+      "conclusion": "The trim subtracts the largest single selected digit among the first n digits, as printed on page 21.",
+      "definitions": "The natural supremum on the nonempty finite range gives the maximum selected digit, which is cast to a real.",
+      "dependencies": "The definition uses selectedDigit, the natural order and the finite supremum over Finset.range.",
+      "hypotheses": "Each entry in the maximum is obtained from the same prime selection that supplies the factors in the sum.",
+      "nonvacuity": "A zero maximum and a positive maximum can both occur on positive-measure continued-fraction cylinders.",
+      "quantifiers": "For each positive n, the finite supremum ranges over the n selected digits with paper indices one through n.",
+      "scope_and_credit": "Page 21 prints the maximum of individual primed digits in the display immediately before Theorem 7.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive value at zero extends a positive-index scale without changing either tail limit.",
+      "clause": "shared-positive-normalization",
+      "conclusion": "The proposition asks whether one deterministic normalization meets the two convergence requirements.",
+      "definitions": "A real-valued function with a pointwise strict positivity condition implements the positive-real codomain.",
+      "dependencies": "The outer existential binds the same sigma variable in the two real quotients.",
+      "hypotheses": "All denominators are positive. The source imposes no monotonicity, regularity or growth condition.",
+      "nonvacuity": "The constant one function satisfies the positivity requirement. The two convergence conditions remain substantive.",
+      "quantifiers": "One function is chosen before the two limit clauses and before the pointwise input is quantified.",
+      "scope_and_credit": "Problem 1 asks to determine a scale satisfying both laws. The registered proposition is the existence of such a scale.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The atTop filter ignores index zero. Rational extensions affect the deviation sets only on a null set.",
+      "clause": "untrimmed-limit-in-measure",
+      "conclusion": "The full adjacent-product sum divided by the chosen scale converges in measure to d.",
+      "definitions": "TendstoInMeasure with atTop expresses convergence in Lebesgue measure to the constant function.",
+      "dependencies": "This clause uses Mathlib TendstoInMeasure, the restricted Lebesgue measure and productSum.",
+      "hypotheses": "The real type bounds the limit to finite values and the strict inequality requires positivity.",
+      "nonvacuity": "The convergence tests apply on a mass-one space and require eventually small deviation measure at every positive tolerance.",
+      "quantifiers": "After fixing the shared scale, the target requires some positive real d independent of the input x.",
+      "scope_and_credit": "The first limit of Problem 1 uses block length two. Theorem 7.4 gives the block-length-one laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The almost-everywhere filter ignores null exceptional inputs. Index zero has no effect on convergence at infinity.",
+      "clause": "trimmed-almost-everywhere-limit",
+      "conclusion": "The difference of the product sum and single-digit maximum, divided by the scale, converges to kappa for almost every input.",
+      "definitions": "Tendsto from atTop to the real neighborhood filter gives pointwise convergence on a full-measure set.",
+      "dependencies": "The clause uses Mathlib almost-everywhere quantification and real convergence, with productSum, digitMaximum and unitLebesgue.",
+      "hypotheses": "The scale is the same positive function as in the weak limit, and the maximum is subtracted before division.",
+      "nonvacuity": "The almost-everywhere assertion applies on the mass-one interval and fixes one finite limit over a full-measure set.",
+      "quantifiers": "One positive real kappa is chosen before the almost-everywhere quantifier and may differ from d.",
+      "scope_and_credit": "This is the second limit printed in Problem 1. The later TrureTuring result refutes the existence of a common scale.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8908c084bb63faa66cef7bff931d55b37ac5551c342991d01f07a9de65ae4036",
+  "repository": "lean4human/L4H-20261210-033730-81DD-GonzalezRobertPrimePartialQuotientProductNormalization",
+  "reviewer_operation": "site-review-yfzQoyoFimSP8cthLAGCW7ur0JQs08OeMv7NMYSNKRQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the interval and measure, regular continued-fraction digits, prime selection, both statistics, the shared positive scale and each convergence mode. At block length two the n adjacent products reach digit n plus one, while the maximum ranges from digit one through digit n. The two finite positive constants are independent of the input point. The real ambient measure and the extra index zero preserve both tail assertions.",
+  "source_digest": "2d4ac5ee8a272fcf9c66f7d78572d4f85719aa2caf2e9729b6ea721959a18103",
+  "target_id": "proposition"
+}

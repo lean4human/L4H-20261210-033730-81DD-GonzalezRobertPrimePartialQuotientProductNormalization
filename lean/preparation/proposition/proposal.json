@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both modes of convergence use Lebesgue measure on $(0,1)\\setminus\\mathbb{Q}$.",
+      "id": "irrational-lebesgue-domain",
+      "lean_fragment": "noncomputable def GRHWWPrimeProducts.unitLebesgue : Measure ℝ :=\n  volume.restrict (Set.Ioo 0 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each irrational $x\\in(0,1)$ let $a_j(x)$ be its $j$th regular continued-fraction partial quotient, starting at $j=1$.",
+      "id": "regular-continued-fraction-digit",
+      "lean_fragment": "let a := ⌊(GRHWWPrimeProducts.gauss^[j] x)⁻¹⌋₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a'_j(x)=a_j(x)$ when $a_j(x)$ is prime, and $a'_j(x)=0$ otherwise.",
+      "id": "prime-selection",
+      "lean_fragment": "if a.Prime then a else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S'_{n,2}(x)=\\sum_{j=1}^{n}a'_j(x)a'_{j+1}(x),",
+      "id": "adjacent-product-sum",
+      "lean_fragment": "∑ j ∈ Finset.range n, (GRHWWPrimeProducts.adjacentProduct j x : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M'_{n,2}(x)=\\max_{1\\le j\\le n}a'_j(x).",
+      "id": "single-digit-maximum",
+      "lean_fragment": "↑((Finset.range n).sup (fun j => GRHWWPrimeProducts.selectedDigit j x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a deterministic function $\\sigma\\colon\\mathbb{N}\\to\\mathbb{R}_{>0}$",
+      "id": "shared-positive-normalization",
+      "lean_fragment": "∃ σ : ℕ → ℝ, (∀ n, 0 < σ n) ∧ ∃ d > 0,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sequence $S'_{n,2}/\\sigma(n)$ converges in measure to $d$",
+      "id": "untrimmed-limit-in-measure",
+      "lean_fragment": "TendstoInMeasure GRHWWPrimeProducts.unitLebesgue\n      (fun n x => GRHWWPrimeProducts.productSum n x / σ n) atTop (fun _ => d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(S'_{n,2}(x)-M'_{n,2}(x))/\\sigma(n)$ converges to $\\kappa$ for Lebesgue-almost every $x$?",
+      "id": "trimmed-almost-everywhere-limit",
+      "lean_fragment": "∃ κ > 0, ∀ᵐ x ∂GRHWWPrimeProducts.unitLebesgue,\n      Tendsto (fun n =>\n        (GRHWWPrimeProducts.productSum n x - GRHWWPrimeProducts.digitMaximum n x) / σ n)\n        atTop (𝓝 κ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-826a4a244ed610247229bdad13090847aff33ca7",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete existence question for block length two. It uses the printed maximum of the first n selected single digits in the trimmed law.",
+      "credit": "Gerardo González Robert, Mumtaz Hussain, Benjamin Ward and Lauren White pose Problem 1 in the July 2025 preprint. TrureTuring provides the later formal refutation.",
+      "motivation": "The paper asks whether sums of adjacent prime partial-quotient products admit a common scale for a limit in measure and an almost-everywhere limit after trimming.",
+      "statement": "Does there exist a deterministic function $\\sigma\\colon\\mathbb{N}\\to\\mathbb{R}_{>0}$ and positive finite real numbers $d,\\kappa$ such that, as $n\\to\\infty$, the sequence $S'_{n,2}/\\sigma(n)$ converges in measure to $d$, and $(S'_{n,2}(x)-M'_{n,2}(x))/\\sigma(n)$ converges to $\\kappa$ for Lebesgue-almost every $x$?",
+      "title": "Normalizing adjacent prime partial-quotient products (González Robert et al., Problem 1)"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定块长二，并按原文从乘积和中减去前 n 个筛选后单项的最大值，保留完整的共同归一化存在性问题。",
+      "credit": "Gerardo González Robert、Mumtaz Hussain、Benjamin Ward 和 Lauren White 在 2025 年 7 月的预印本提出问题 1。后续形式化否证归属 TrureTuring 项目。",
+      "motivation": "原文考察相邻素数筛选部分商的乘积和，询问依测度收敛与删减后几乎处处收敛能否采用同一尺度。",
+      "statement": "是否存在确定性函数 $\\sigma\\colon\\mathbb{N}\\to\\mathbb{R}_{>0}$ 以及两个有限正实数 $d,\\kappa$，使得当 $n\\to\\infty$ 时，$S'_{n,2}/\\sigma(n)$ 依测度收敛到 $d$，且对勒贝格几乎处处的 $x$，$(S'_{n,2}(x)-M'_{n,2}(x))/\\sigma(n)$ 收敛到 $\\kappa$？",
+      "title": "相邻素数部分商乘积和的共同归一化（González Robert 等，问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-033730-81DD-GonzalezRobertPrimePartialQuotientProductNormalization",
+  "review_scope": {
+    "boundary_cases": "Countable rational inputs have measure zero. A positive scale value at index zero extends the paper sequence without changing either limit.",
+    "correspondence": {
+      "conclusion": "The first limit is convergence in measure of untrimmed sums. The second is almost-everywhere convergence after subtracting the single-digit maximum.",
+      "correspondence": "Lean index j corresponds to paper index j plus one. Restricting volume to the open interval keeps the same measure after deleting the null rational set.",
+      "definitions": "Gauss iteration gives the regular digits. Prime selection feeds the adjacent-product sum and the maximum of the selected single digits.",
+      "hypotheses": "Natural indices tend to infinity. A shared deterministic scale and the two constant limits are strictly positive. Both limits use Lebesgue measure.",
+      "reviewer": "site-review-yfzQoyoFimSP8cthLAGCW7ur0JQs08OeMv7NMYSNKRQ",
+      "scope": "The target covers the complete Problem 1 as printed, at block length two. The paper lists Problems 2 through 6 separately.",
+      "source_statement": "Problem 1 in Section 7.1, page 21 of arXiv:2507.17167v1 asks for a positive normalization satisfying both printed limits."
+    },
+    "dependencies": "Section 1 supplies prime selection, Section 2.2 supplies the Gauss map and Section 7.1 supplies the statistics and limits. The target imports Mathlib.",
+    "domains": "The paper uses the irrational points of the open unit interval with Lebesgue measure. Lean uses real inputs under the restriction of volume to that interval.",
+    "nonvacuity": "The restricted measure has mass one. Each limit imposes a condition on the same chosen scale in this measure space, and the two constants may differ.",
+    "preparer": "site-publication-826a4a244ed610247229bdad13090847aff33ca7",
+    "reviewer": "site-review-yfzQoyoFimSP8cthLAGCW7ur0JQs08OeMv7NMYSNKRQ",
+    "source_sha256": "2d4ac5ee8a272fcf9c66f7d78572d4f85719aa2caf2e9729b6ea721959a18103",
+    "target_digest": "2dd8c961134721dee506be5428bb9b0d12f37a4389de3cb6086b3288b55aa0d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gerardo González Robert",
+      "Mumtaz Hussain",
+      "Benjamin Ward",
+      "Lauren White"
+    ],
+    "locator": "arXiv:2507.17167v1, §7.1, p. 21, Problem 1 and the definitions of S′ and M′ immediately above Theorem 7.4. The prime selection is defined in §1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "The four paper authors pose Problem 1 in arXiv:2507.17167v1. The TrureTuring project refutes the existence statement as printed in PrimeDigitProducts.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "826a4a244ed610247229bdad13090847aff33ca7",
+    "sha256": "2d4ac5ee8a272fcf9c66f7d78572d4f85719aa2caf2e9729b6ea721959a18103"
+  },
+  "source_digest": "2d4ac5ee8a272fcf9c66f7d78572d4f85719aa2caf2e9729b6ea721959a18103",
+  "sources": {
+    "README.md": {
+      "sha256": "2d4ac5ee8a272fcf9c66f7d78572d4f85719aa2caf2e9729b6ea721959a18103"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter MeasureTheory Topology\nopen scoped BigOperators\n\n/-- The Gauss map, using the fractional part of the reciprocal. -/\nnoncomputable def GRHWWPrimeProducts.gauss (x : ℝ) : ℝ :=\n  Int.fract (x⁻¹)\n\n/-- Zero-based indexing of the partial quotients, retaining primes and replacing other values by zero. -/\nnoncomputable def GRHWWPrimeProducts.selectedDigit (j : ℕ) (x : ℝ) : ℕ :=\n  let a := ⌊(GRHWWPrimeProducts.gauss^[j] x)⁻¹⌋₊\n  if a.Prime then a else 0\n\nnoncomputable def GRHWWPrimeProducts.adjacentProduct (j : ℕ) (x : ℝ) : ℕ :=\n  GRHWWPrimeProducts.selectedDigit j x * GRHWWPrimeProducts.selectedDigit (j + 1) x\n\n/-- The sum of the first n adjacent products, using the partial quotient at index n + 1. -/\nnoncomputable def GRHWWPrimeProducts.productSum (n : ℕ) (x : ℝ) : ℝ :=\n  ∑ j ∈ Finset.range n, (GRHWWPrimeProducts.adjacentProduct j x : ℝ)\n\n/-- The maximum of the first n single prime-selected partial quotients. -/\nnoncomputable def GRHWWPrimeProducts.digitMaximum (n : ℕ) (x : ℝ) : ℝ :=\n  ↑((Finset.range n).sup (fun j => GRHWWPrimeProducts.selectedDigit j x))\n\n/-- The rational points are null for Lebesgue measure on the unit interval. -/\nnoncomputable def GRHWWPrimeProducts.unitLebesgue : Measure ℝ :=\n  volume.restrict (Set.Ioo 0 1)\n\n/-- Problem 1 of arXiv:2507.17167v1, with the trim as printed on page 21. -/\ndef wishpool_target_prop : Prop :=\n  ∃ σ : ℕ → ℝ, (∀ n, 0 < σ n) ∧ ∃ d > 0,\n    TendstoInMeasure GRHWWPrimeProducts.unitLebesgue\n      (fun n x => GRHWWPrimeProducts.productSum n x / σ n) atTop (fun _ => d) ∧\n    ∃ κ > 0, ∀ᵐ x ∂GRHWWPrimeProducts.unitLebesgue,\n      Tendsto (fun n =>\n        (GRHWWPrimeProducts.productSum n x - GRHWWPrimeProducts.digitMaximum n x) / σ n)\n        atTop (𝓝 κ)\n",
+    "state": "preparing",
+    "target_digest": "2dd8c961134721dee506be5428bb9b0d12f37a4389de3cb6086b3288b55aa0d7"
+  },
+  "target_id": "proposition"
+}
